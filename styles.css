@@ -1,0 +1,188 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* Rich Gradient Background to make Glassmorphism visible */
+    background: radial-gradient(circle at 0% 0%, #4f46e5 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, #3b82f6 0%, transparent 50%),
+        #111827;
+    /* Dark base */
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* Custom Utilities */
+.text-primary {
+    color: #818cf8 !important;
+}
+
+/* Lighter primary for dark mode */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+/* Cards */
+.product-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    /* Slightly transparent white for cards */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Product Images */
+.product-image-container {
+    width: 100%;
+    height: 200px;
+    /* Fixed height for consistency */
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+    /* Subtle zoom effect on hover */
+}
+
+.placeholder-image {
+    background-color: #f8fafc;
+}
+
+/* Glass Toolbar */
+.glass-toolbar {
+    /* More transparent background to show blur */
+    background: rgba(255, 255, 255, 0.07) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px);
+    /* Reflective border */
+    border-top: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
+    color: white !important;
+}
+
+.glass-toolbar .input-group-text {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.glass-toolbar .form-control,
+.glass-toolbar .form-select {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.glass-toolbar .form-control:focus,
+.glass-toolbar .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.25);
+}
+
+.glass-toolbar .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.glass-toolbar .form-select option {
+    background-color: #1e293b;
+    /* Dark bg for dropdown options so they are readable */
+    color: white;
+}
+
+/* Form Elements */
+.form-control,
+.form-select {
+    border-color: #e5e7eb;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.input-group-text {
+    border-color: #e5e7eb;
+    border-radius: 8px 0 0 8px;
+}
+
+.input-group .form-control {
+    border-radius: 0 8px 8px 0;
+}
+
+/* Stock Badges */
+.badge-stock {
+    font-weight: 500;
+    padding: 0.35em 0.8em;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 0.025em;
+}
+
+.badge-in-stock {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-out-of-stock {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Modal */
+.modal-content {
+    border-radius: 16px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
